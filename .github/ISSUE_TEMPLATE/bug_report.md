@@ -2,7 +2,7 @@
 name: Bug report
 about: Create a report detailing  a bug
 title: ''
-labels: bug, unconfirmed
+labels: bug
 assignees: ''
 
 ---
