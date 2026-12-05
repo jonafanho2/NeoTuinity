@@ -1,6 +1,6 @@
 # NeoTunity
 
-A high-performance Minecraft server fork spanning **1.16 through 26.3**, continuing and expanding upon the low-level optimizations pioneered by Tuinity.
+A high-performance Minecraft server fork spanning **1.17 through 26.3**, continuing and expanding upon the low-level optimizations pioneered by Tuinity.
 
 ### History of Tuinity & NeoTunity
 
