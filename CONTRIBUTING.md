@@ -18,7 +18,9 @@ Thank you for your interest in contributing to **NeoTuinity**! Because NeoTuinit
 
 Before you start developing, ensure your environment matches the project requirements:
 * **JDK:** Java 21 (Eclipse Temurin or GraalVM recommended)
-* **IDE:** IntelliJ IDEA (with the **Minecraft Development** plugin installed for Mixin and Access Transformer support)
+* **IDE (Choose One):**
+  * **IntelliJ IDEA:** Install the **Minecraft Development** plugin for Mixin and Access Transformer support.
+  * **Visual Studio Code(Free Alternative, Great for pepole that ran out of money):** Install the **Extension Pack for Java** (`vscjava.vscode-java-pack`) and **Gradle for Java** (`vscjava.vscode-gradle`) extensions.
 * **Git:** Configured with LF (`input`) line endings
 
 ---
@@ -31,9 +33,14 @@ Before you start developing, ensure your environment matches the project require
    cd NeoTuinity
    ```
 2. **Generate IDE Run Configurations:**
-   ```bash
-   ./gradlew genIntellijRuns
-   ```
+   * **IntelliJ IDEA:**
+     ```bash
+     ./gradlew genIntellijRuns
+     ```
+   * **Visual Studio Code:**
+     ```bash
+     ./gradlew genVSCodeRuns
+     ```
 3. **Build All Target Versions** (`26.1.x`, `26.2`, `26.3`, `26.4.x`) to verify your setup:
    ```bash
    ./gradlew build
@@ -58,6 +65,27 @@ Because NeoTuinity modifies core server internals (chunk sending, entity trackin
 * **Access Transformers:** Place all visibility and mutability changes in `src/main/resources/META-INF/accesstransformer.cfg` instead of using invasive Mixin accessors where possible.
 * **Mod Compatibility:** Guard optional mod integrations (such as Radium or FerriteCore) using `ModList.get().isLoaded("<modid>")` and toggleable mixin plugins.
 * **Licensing:** Retain original MIT license headers from upstream **RelativityMC / VMP-fabric** on all ported files.
+
+---
+
+## 🧪 Testing Checklist
+
+Before submitting a Pull Request, please verify:
+- [ ] All target versions (`26.1.x`, `26.2`, `26.3`, `26.4.x`) compile cleanly with `./gradlew build`.
+- [ ] Dedicated server boots cleanly without Mixin application warnings or crashes.
+- [ ] Tested alongside **Radium** and **FerriteCore** to confirm no Mixin conflicts occur.
+- [ ] Chunk loading and entity tracking behave normally with multiple concurrent player connections.
+
+---
+
+## 📬 Pull Request Process
+
+1. Create a feature or fix branch from `main` (e.g., `fix/26.4-chunk-packet-leak` or `feat/entity-tracker-cache`).
+2. Keep commits atomic and descriptive.
+3. Open a Pull Request against `main` and include:
+   * A summary of the performance improvement or bug fix.
+   * Benchmark results (MSPT / TPS or heap usage comparisons via Spark) if submitting a performance optimization.
+   * Confirmation of which Minecraft `26.x` versions were runtime-tested.
 
 ---
 
