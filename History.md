@@ -34,3 +34,7 @@ With the build pipeline updated, I refreshed the repository's documentation and 
 ### Historical Documentation & Version Roadmap (December 5, 2026)
 * Added formal historical documentation (`History.md`) linking Spottedleaf's original 2019–2021 Tuinity timeline with NeoTuinity's updated Minecraft version roadmap.
 * Updated GitHub issue templates to support modern bug reporting and feature tracking.
+* Added a formal security policy (`SECURITY.md`) outlining vulnerability reporting guidelines and supported versions.
+
+
+
